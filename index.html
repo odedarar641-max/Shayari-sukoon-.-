@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shayari Sukoon - Dil Ki Baatein</title>
+    <style>
+        /* CSS: Website ka Design */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a0a;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+        }
+        .container {
+            background: #161616;
+            padding: 30px;
+            border-radius: 25px;
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid #222;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+        }
+        .logo-container {
+            width: 75px;
+            height: 75px;
+            background: linear-gradient(45deg, #00dbde, #fc00ff);
+            border-radius: 50%;
+            margin: 0 auto 15px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 35px;
+            box-shadow: 0 0 20px rgba(0, 219, 222, 0.4);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        h1 { font-size: 28px; margin-bottom: 5px; letter-spacing: 1px; }
+        .tagline { color: #888; font-size: 13px; margin-bottom: 25px; }
+        
+        .shayari-box {
+            min-height: 150px;
+            font-size: 20px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 15px;
+            border-left: 5px solid #00dbde;
+            font-style: italic;
+        }
+        .category-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        .btn {
+            padding: 12px 5px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            color: white;
+            transition: 0.3s;
+        }
+        .love-btn { background: #ff4b5c; }
+        .sad-btn { background: #4b7bff; }
+        .dosti-btn { background: #2ecc71; }
+        .btn:hover { opacity: 0.8; transform: translateY(-2px); }
+
+        .action-btns { display: flex; flex-direction: column; gap: 12px; }
+        .copy-btn {
+            background: #333;
+            color: white;
+            padding: 15px;
+            border-radius: 50px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            padding: 15px;
+            border-radius: 50px;
+            border: none;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="logo-container">🖋️</div>
+    <h1>Shayari Sukoon</h1>
+    <p class="tagline">Har Ehsaas Ke Liye Ek Alfaaz</p>
+    
+    <div class="category-buttons">
+        <button class="btn love-btn" onclick="showShayari('love')">Ishq ❤️</button>
+        <button class="btn sad-btn" onclick="showShayari('sad')">Dard 💔</button>
+        <button class="btn dosti-btn" onclick="showShayari('dosti')">Yaar 🤝</button>
+    </div>
+
+    <div class="shayari-box" id="display">
+        Ek category chuniye aur sukoon paiye...
+    </div>
+    
+    <div class="action-btns">
+        <button class="copy-btn" onclick="copyShayari()">Copy Shayari 📋</button>
+        <button class="whatsapp-btn" onclick="shareWhatsApp()">WhatsApp Par Bheinje 📲</button>
+    </div>
+</div>
+
+<script>
+    // Data: Aapka Shayari Collection
+    const data = {
+        love: [
+            "Tujhe dekhu toh sara jahan rangeen lagta hai.",
+            "Mohabbat mein jhukna koi buri baat nahi, Suraj bhi toh dhal jata hai chand ke liye.",
+            "Bas ek tumhari chahat hai, baki sab dikhawat hai.",
+            "Log kehte hain mohabbat ek baar hoti hai, Par main tujhe jitni baar dekhu mujhe har baar hoti hai.",
+            "Ishq wahi hai jo ibadat ban jaye, Aur tum meri wahi ibadat ho.",
+            "Dil ki dhadkan mein sirf tera naam hai, Teri har ada ka main ghulam hoon.",
+            "Kitna sukoon milta hai tujhse baat karke, Maano saari duniya ki khushiyan mil gayi hon.",
+            "Main tere ishq mein is qadar kho gaya hoon, Ki ab apna pata bhi tujhse poochta hoon.",
+            "Mere dil ki deewaron par tera hi chehra hai, Tera ishq mere liye sabse gehra hai.",
+            "Tujhe khone ka darr nahi hai mujhe, bas tujhe pane ki talab hai."
+        ],
+        sad: [
+            "Dil wahi todte hain jinhe hum apna maante hain.",
+            "Humne toh sirf mohabbat ki thi, unhone toh sabaq de diya.",
+            "Yaadein kyun nahi marti, jab log mar jate hain?",
+            "Akele rehna seekh liya hai maine, ab kisi ki umeed nahi rahi.",
+            "Waqt ne sikhaya hai rona bhi aur chup hona bhi.",
+            "Kuch zakhm aise hote hain jo dikhte nahi par dard bahut dete hain.",
+            "Mohabbat toh sabne ki thi, par nibhana sirf humein hi nahi aaya.",
+            "Unka vaada tha ki kabhi saath nahi chhodenge, Par waqt badalte hi unke vaade badal gaye.",
+            "Kaash tum samajh paate mere dil ka dard, Toh shayad aaj hum saath hote.",
+            "Hum toh bas unki khushi chahte the, Magar unki khushi humein chhodne mein thi."
+        ],
+        dosti: [
+            "Dost woh hai jo har gham ko aadha aur har khushi ko dugna kar de.",
+            "Dushman mile toh lada ja sakta hai, par dost mile toh rona aata hai.",
+            "Dosti ek wo rishta hai jise hum khud chunte hain.",
+            "Zindagi mein sab dost nahi hote, jo hote hain woh zindagi hote hain.",
+            "Dosti ka rishta sabse upar, baki rishte sab uske niche.",
+            "Dost toh mil jayenge hazaron, par tum jaisa koi nahi milega.",
+            "Ek sachha dost wahi hai jo tumhe tab bhi sune jab tum kuch na kaho.",
+            "Dosti mein no sorry, no thank you, bas har pal maza aur dher saari baatein.",
+            "Agar dost na hote toh zindagi itni haseen na hoti.",
+            "Dosti ka matlab hai ek dusre ka saath dena, chahe halaat kaise bhi hon."
+        ]
+    };
+
+    let currentText = "";
+
+    function showShayari(cat) {
+        const list = data[cat];
+        currentText = list[Math.floor(Math.random() * list.length)];
+        document.getElementById('display').innerText = currentText;
+    }
+
+    function copyShayari() {
+        if(!currentText) return alert("Pehle koi category chuniye!");
+        navigator.clipboard.writeText(currentText);
+        alert("Shayari Copy ho gayi!");
+    }
+
+    function shareWhatsApp() {
+        if(!currentText) return alert("Pehle koi category chuniye!");
+        const siteLink = window.location.href; 
+        const message = encodeURIComponent(currentText + "\n\nAisi aur shayari ke liye visit karein: " + siteLink);
+        window.open(`https://api.whatsapp.com/send?text=${message}`, '_blank');
+    }
+</script>
+
+</body>
+</html>
